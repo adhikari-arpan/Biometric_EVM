@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVM कमाण्ड सेन्टर</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="dashboard">
+        <header>
+            <div class="logo-section">
+                <div class="icon-container">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h1>EVM कमाण्ड <span>सेन्टर</span></h1>
+            </div>
+            <div id="status-badge" class="status offline">
+                <span class="dot"></span>
+                <span class="status-text">विच्छेदित (Disconnected)</span>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <div class="left-panel">
+                <section class="voter-search-card card">
+                    <h2>मतदाता खोज्नुहोस्</h2>
+                    <p class="subtitle">विवरण हेर्न मतदाता परिचयपत्र नम्बर राख्नुहोस्</p>
+                    <div class="input-group">
+                        <input type="text" id="voter-id" placeholder="मतदाता ID राख्नुहोस् (उदा: V001)..." autocomplete="off">
+                        <button id="btn-search" class="btn-primary">
+                            <span>खोज्नुहोस्</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <section id="voter-details-card" class="card hidden">
+                    <div class="card-header">
+                        <h2>मतदाताको विवरण</h2>
+                        <span class="badge" id="voter-id-badge">#V001</span>
+                    </div>
+                    <div class="voter-info-grid">
+                        <div class="info-item">
+                            <label>पूरा नाम</label>
+                            <p id="det-name">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>नागरिकता नम्बर</label>
+                            <p id="det-citizenship">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>बुवा/आमाको नाम</label>
+                            <p id="det-parents">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>ठेगाना</label>
+                            <p id="det-address">-</p>
+                        </div>
+                    </div>
+                    <button id="btn-verify" class="btn-verify">
+                        <span>पुष्टि गरी पठाउनुहोस्</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    </button>
+                </section>
+            </div>
+
+            <section class="console-card card">
+                <div class="card-header">
+                    <h2>सिस्टम लग (Logs)</h2>
+                    <button id="btn-clear" class="btn-icon" title="Clear Logs">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </div>
+                <div id="console-output" class="console">
+                    <div class="log-line system">जडानको प्रतीक्षामा...</div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; २०२६ एडभान्स्ड EVM सिस्टम • सुरक्षित डिजिटल मतदान</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
